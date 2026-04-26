@@ -100,18 +100,6 @@ Manager → Login / Register → Manager Dashboard (MySQL queries)
 
 ---
 
-## Screenshots
-
-> (Add screenshots here)
-- Homepage
-- Product page
-- Enquiry form
-- Payment page
-- Manager dashboard
-- Mobile view
-
----
-
 ## What I Learned
 
 - How to connect front-end forms with back-end processing
