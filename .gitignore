@@ -1,0 +1,5 @@
+# Database credentials - never commit
+settings.php
+
+# macOS
+.DS_Store

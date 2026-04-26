@@ -1,0 +1,524 @@
+/*
+File Name: mobile.css
+Author: Pei-Yao Liu
+ID: 105685208
+Created: 19/08/2025
+Last updated: 04/10/2025
+Description: Mobile responsive layout for all pages (screen: 767px)
+*/
+
+@media screen and (max-width: 767px) {
+    /*header & nav bar*/
+    header {
+        padding: 0.75em 1em;
+    }
+    /*header logo position*/
+    .nav1 {
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin: 1em 1em 1em 3.5em;
+    }
+    .logo-text {
+        font-size: 1.7em;
+    }
+    /*enhancements2 - toggle to hamburger menu*/
+    .toggle_menu span { /*the design of hamburger menu (≡) buttom*/
+        width: 2em;
+        height: 0.15em;
+        background-color: #ffffff;
+        margin: 0.2em 0;
+    }
+    .toggle_menu { /*the design of hamburger menu (≡) buttom's background*/
+        display: flex;
+        flex-direction: column;
+        background: none;
+        border: none;
+    }
+    /*open hamburger menu (≡) and it will be like (X)*/
+    .toggle_menu.active span:nth-child(1) {
+        transform: rotate(45deg) translate(0.4em, 0.4em); /*shows /*/
+        z-index: 999; /*shows to front*/
+    }
+    .toggle_menu.active span:nth-child(2) { /*hide the mid of —*/ 
+        opacity: 0;
+    }
+    .toggle_menu.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(0.4em, -0.4em); /*shows \*/
+        z-index: 999; /*shows to front*/
+    }
+    /*nav bar position*/
+    .nav_links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 110%;
+        background-color: #1a1a1a;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 9em;
+        z-index: 999; /*shows to front*/
+        transition: left 0.3s ease; /*slide in and out the hamburger menu*/
+    }
+    .nav_links.active {
+        left: 0; /*nav bar stick to left*/
+        top: -1.5em; /*nav bar stick to top*/
+    }
+    .nav_links a {
+        display: block;
+        padding: 1em 3.5em;
+        font-size: 1em;
+        text-align: left;
+        border-bottom: 0.07em solid #333;
+        margin-top: 0;
+    }
+    .nav_links a:hover {
+        color: #4a9eff;
+    }
+    /*the overlay background when open toggle menu*/
+    .overlay_menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        transition: opacity 0.3s ease;
+    }
+    .overlay_menu.active {
+        display: block;
+    }
+    /*home page hero*/
+    .hero_content h1 {
+        font-size: 2em;
+    }
+    .hero_content p {
+        font-size: 1em;
+        margin-bottom: 0.8em;
+    }
+    /*footer*/
+    footer p {
+        font-size: 0.6em;
+    }
+
+    /*product page*/
+    .product_page h1 {
+        font-size: 1.4em;
+    }
+    .product_hero {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0 auto;
+    }
+    /*enhancemaent - carousel*/
+    .carousel-control-prev {
+        left: -2.5em;
+    }
+    .carousel-control-next {
+        right: -2.5em;
+    }
+    .carousel-caption h2 {
+        font-size: 1.25em;
+    }
+    .carousel-caption h3, .product_hero aside h3 {
+        font-size: 1em;
+    }
+    .carousel-caption p, .carousel-caption li, .product_hero aside li{
+        font-size: 0.8em;
+    }
+    /*product aside move under the hero_left section*/
+    .product_hero aside {
+        width: 100%;
+        display: flex; /*move img and aside_info to two column*/
+        gap: 2em;
+    }
+    .product_hero aside img { /*the left column of aside*/
+        grid-column: 1;
+        width: 40%;
+        margin: 1em 0 1.5em 1em;
+    }
+    .product_hero .aside_info { /*the right column of aside*/
+        grid-column: 2;
+    }
+    
+    /*enquiry page*/
+    /*enquiry form*/
+    main.enquiry_page form { /*select product & servies move under the main form*/
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+    }
+    main.enquiry_page form .form_main {
+        width: 100%;
+        padding: 1.5em;
+    }
+    legend h1 {
+        font-size: 1.4em;
+    }
+    label {
+        font-size: 1em;
+    }
+    /*select product & services*/
+    .product_services legend h1 {
+        font-size: 1.4em;
+    }
+    main.enquiry_page form .product_services {
+        width: 100%;
+    }
+    .product_card {
+        padding: 1em 2em 2em 2em;
+        margin-top: 0.5em;
+    }
+    .product_card img {
+        width: 30%;
+        height: 30%;
+    }
+    .card_details {
+        margin-left: 0.7em;
+    }
+    .card_details h3 {
+        font-size: 1em;
+    }
+    .quantity {
+        font-size: 0.8em;
+    }
+    .extra {
+        font-size: 0.8em;
+        margin-left: 0.7em;
+    }
+    .features_checkbox label {
+        margin-left: 0.7em;
+    }
+    /*pay now buttom move under product cards*/
+    main.enquiry_page form .submit {
+        width: 100%;
+    }
+
+    .submit input[type="submit"] {
+        font-size: 1em;
+    }
+
+    /*payment page*/
+    .payment {
+        width: 98%;
+        margin-top: 4em;
+    }
+    /*order summary*/
+    .payment form { /*payment info move down to order summary*/
+        display: flex;
+        flex-direction: column;
+    }
+    .order_summary {
+        width: 100%;
+    }
+    .order_summary legend h2, .payment_info legend {
+        font-size: 1.4em;
+        margin-bottom: 1em;
+    }
+    .shipping_info p,
+    .feature_details p {
+        font-size: 0.8em;
+    }
+    .product_table thead th, .product_table tbody td {
+        font-size: 1em;
+    }
+    .product_table {
+        font-size: 0.8em;
+    }
+    /*payment info*/
+    /*payment info under the order summary*/
+    .payment_info {
+        width: 100%;
+    }
+    /*successful payment notification*/
+    .paymentSuccessModal {
+        width: auto;
+    }
+      
+    /*about page*/
+    .about_container {
+        width: 90%;
+    }
+    .about_container h1 {
+        font-size: 1.6em;
+        margin-bottom: 1.5em;
+    }
+    .about {
+        grid-template-columns: 1fr; /*move about page in to 1 column*/
+        margin-left: 0;
+        gap: 1em;
+    }
+    .about_image {
+        margin: 0 auto 1em auto;
+    }
+    .about_image img {
+        height: 10em;
+    }
+    dl {
+        grid-template-columns: 7em 1fr;
+        font-size: 0.9em;
+    }
+    .timetable {
+        margin-top: 4em;
+    }
+    .timetable h2 {
+        font-size: 1.2em;
+    }
+    .timetable table {
+        font-size: 0.8em;
+    }
+    .timetable th, .timetable td {
+        padding: 0.6em 0.5em;
+    }
+
+    /*enhancement page*/
+    .enhancement_page h1 {
+        font-size: 1.4em;
+    }
+    .enhancement_page section {
+        width: 95%;
+        padding: 0 0.8em;
+    }
+    .enhancement_page h2 {
+        font-size: 1em;
+    }
+    .enhancement_page ul, .enhancement_page li {
+        font-size: 0.9em;
+    }
+    /*display the mobile notification image*/
+    .enhancement_page .show2 {
+        display: inline-block;
+        width: 100%;
+        border: 0.06em solid #4a9eff;
+        border-radius: 0.38em;
+    }
+    .enhancement_page .show, 
+    .enhancement_page .show1 {
+        width: 100%;
+        margin: 0.5em 0;
+    }
+    .feature-card,
+    .tech-card,
+    .instruction-card,
+    .security-card,
+    .access-links {
+        padding: 1.5em;
+        margin-bottom: 1em;
+    }
+    .feature-card h3,
+    .tech-card h3,
+    .instruction-card h3,
+    .security-card h3,
+    .access-links h3 {
+        font-size: 1.1em;
+    }
+    .tech-card pre {
+        padding: 1em;
+        font-size: 0.85em;
+        overflow-x: auto;
+    }
+
+    /* Manager pages (manager.php, manager_login.php, manager_register.php, manager_logout.php) */
+    .manager_container,
+    .auth_container {
+        width: 95%;
+        padding: 0.5em 1em 2em;
+    }
+    .manager_container h1,
+    .auth_container h1 {
+        font-size: 1.8em;
+        margin-bottom: 1.5em;
+    }
+    
+    /* Manager Dashboard */
+    .manager-info {
+        flex-direction: column;
+        gap: 0.8em;
+    }
+    .search_section {
+        padding: 1.5em;
+    }
+    .search_section h2 {
+        font-size: 1.3em;
+    }
+    .search_form {
+        grid-template-columns: 1fr;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1em;
+    }
+    .form-actions {
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 1em;
+    }
+    .form-actions .btn {
+        padding: 0.7em 1.2em;
+        font-size: 0.9em;
+    }
+    
+    /* Manager Table */
+    .orders_table {
+        font-size: 0.75em;
+        display: block;
+        overflow-x: auto;
+    }
+    .orders_table th,
+    .orders_table td {
+        padding: 0.6em 0.4em;
+        white-space: nowrap;
+    }
+    .action_buttons {
+        flex-direction: column;
+        gap: 0.5em;
+        min-width: 150px;
+    }
+    .button_row {
+        flex-direction: column;
+        gap: 0.3em;
+        width: 100%;
+    }
+    .btn_small {
+        font-size: 0.75em;
+        padding: 0.5em 0.8em;
+        width: 100%;
+    }
+    .action_buttons select.btn_small {
+        min-width: 100px;
+        font-size: 0.75em;
+    }
+    
+    /* Reports Section */
+    .report-card {
+        padding: 1em;
+    }
+    .report-card h3 {
+        font-size: 1.1em;
+    }
+    .report-table {
+        font-size: 0.8em;
+        display: block;
+        overflow-x: auto;
+    }
+    .report-table th,
+    .report-table td {
+        padding: 0.5em 0.6em;
+    }
+
+    /* Manager Auth Pages (login, register) */
+    .auth_container form {
+        width: 100%;
+        padding: 1.5em;
+    }
+    .auth_container legend {
+        font-size: 1.2em;
+    }
+    .auth_container .form-group {
+        margin-bottom: 1.2em;
+    }
+    .auth_container label {
+        font-size: 0.95em;
+    }
+    .auth_container input[type="text"],
+    .auth_container input[type="password"],
+    .auth_container input[type="email"] {
+        font-size: 0.95em;
+        padding: 0.75em;
+    }
+    .auth_container .btn {
+        width: 100%;
+        font-size: 1em;
+        padding: 0.8em 1.2em;
+    }
+    .auth_container small {
+        font-size: 0.85em;
+    }
+
+    /* Manager Logout Page */
+    .logout_container {
+        width: 95%;
+        padding: 1em;
+    }
+    .logout_message {
+        padding: 1.5em;
+    }
+    .logout_message h2 {
+        font-size: 1.4em;
+    }
+    .logout_message p {
+        font-size: 0.95em;
+    }
+
+    /* Receipt Page */
+    .receipt_container {
+        width: 95%;
+        padding: 0.5em 1em 2em;
+    }
+    .receipt_container h1 {
+        font-size: 1.8em;
+        margin-bottom: 1.5em;
+    }
+    .receipt_header h1 {
+        font-size: 2em;
+    }
+    .receipt_header p {
+        font-size: 1em;
+    }
+    .receipt_section {
+        padding: 1.5em;
+        margin-bottom: 1.5em;
+    }
+    .receipt_section h2 {
+        font-size: 1.3em;
+        margin-bottom: 0.8em;
+    }
+    .receipt_table {
+        font-size: 0.9em;
+    }
+    .receipt_table td {
+        padding: 0.6em 0.8em;
+    }
+    .receipt_table td:first-child {
+        width: 50%;
+        font-size: 0.85em;
+    }
+    .receipt_notification {
+        padding: 1.2em;
+        font-size: 0.9em;
+    }
+    .receipt_button {
+        font-size: 1em;
+        padding: 0.9em 1.5em;
+    }
+
+    /* Process Order Error Page */
+    .error_main {
+        padding: 4em 1em;
+    }
+    .error_container {
+        width: 95%;
+        padding: 1.5em;
+    }
+    .error_container h1 {
+        font-size: 1.6em;
+    }
+    .error_list {
+        font-size: 0.9em;
+        line-height: 1.8;
+    }
+    .error_actions {
+        flex-direction: column;
+        gap: 0.8em;
+    }
+    .error_button,
+    .error_button_secondary {
+        width: 100%;
+        text-align: center;
+        padding: 0.8em 1em;
+    }
+}
+
